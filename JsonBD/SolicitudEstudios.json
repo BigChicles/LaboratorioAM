@@ -1,0 +1,15 @@
+{
+    "idSolicitud":"",
+    "FechaSolicitud":"", 
+    "TotalPagar":"",
+    "Pagado":"",
+    "Entregado":"",
+    "Resultados":
+    [
+        {
+            "Siglas":"",
+            "ValorMaxMin":"",
+            "ValorResultado":""
+        }
+    ]
+}

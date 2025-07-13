@@ -1,0 +1,15 @@
+{
+    "Nombre":"",
+    "FechaNac":"",
+    "Edad":"",
+    "Telefono":"",
+    "Seguro":"",
+    "UsrEncargado":"",
+    "SolicitudEstds":
+    [
+        {
+            "idSolicitud":""
+        }
+    ]
+
+}
