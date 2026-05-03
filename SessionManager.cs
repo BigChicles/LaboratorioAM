@@ -19,7 +19,9 @@ namespace LaboratorioAM
         /// </summary>
         public bool IsLoggedIn { get; private set; }
 
-        //Valida si el usuario logueado es admin o no
+        /// <summary>
+        /// Valida si el usuario logueado es admin o no
+        /// </summary>
         public bool Admin { get; private set; }
 
         /// <summary>
