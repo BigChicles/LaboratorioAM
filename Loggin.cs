@@ -33,19 +33,32 @@ namespace LaboratorioAM
                 txtUsuario.Focus();
                 CamposLlenos = false;
             }
-            else if (txtPasword.Text == "" )
+            else if (txtPasword.Text == "")
             {
                 MessageBox.Show("Colocar una contraseña", "Campos vacios", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtPasword.Focus();
                 CamposLlenos = false;
             }
-            
+
             if (CamposLlenos)
             {
                 if (txtUsuario.Text == "aaaaa" && txtPasword.Text == "aaaaa")
-                    SessionManager.Instance.LogIn(txtUsuario.Text, true);
+                    SessionManager.Instance.LogInAsyncEsp(txtUsuario.Text,txtPasword.Text, true);
                 else
-                    SessionManager.Instance.LogIn(txtUsuario.Text, false);
+                    SessionManager.Instance.LogInAsync(txtUsuario.Text, txtPasword.Text);
+
+                //Validamos los resultados de la consulta para encontrar el usuario y dar acceso al sistema
+                if (SessionManager.Instance.NombreUsuario == "Error")
+                {
+                    MessageBox.Show("Ocurrio un error al momento de iniciar session, intente de nuevo", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                else if (SessionManager.Instance.NombreUsuario == "UsrNotFound")
+                {
+                    MessageBox.Show("Usuario o contraseña incorrectos, intente de nuevo", "Datos Erroneos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtUsuario.Focus();
+                    return;
+                }
 
                 //Abrir el segundo formulario
                 NavigationController.NavigateTo(new Principal());
@@ -66,9 +79,22 @@ namespace LaboratorioAM
             if (txtPasword.Text.Length == 5)
             {
                 if (txtUsuario.Text == "aaaaa" && txtPasword.Text == "aaaaa")
-                    SessionManager.Instance.LogIn(txtUsuario.Text, true);
+                    SessionManager.Instance.LogInAsyncEsp(txtUsuario.Text, txtPasword.Text, true);
                 else
-                    SessionManager.Instance.LogIn(txtUsuario.Text, false);
+                    SessionManager.Instance.LogInAsync(txtUsuario.Text, txtPasword.Text);
+
+                //Validamos los resultados de la consulta para encontrar el usuario y dar acceso al sistema
+                if (SessionManager.Instance.NombreUsuario == "Error")
+                {
+                    MessageBox.Show("Ocurrio un error al momento de iniciar session, intente de nuevo", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                else if (SessionManager.Instance.NombreUsuario == "UsrNotFound")
+                {
+                    MessageBox.Show("Usuario o contraseña incorrectos, intente de nuevo", "Datos Erroneos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtUsuario.Focus();
+                    return;
+                }
 
                 //Abrir el segundo formulario
                 NavigationController.NavigateTo(new Principal());

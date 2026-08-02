@@ -19,7 +19,7 @@ namespace LaboratorioAM
         {
             InitializeComponent();
 
-            if (SessionManager.Instance.HasPermission("admin"))
+            if (SessionManager.Instance.Admin)
             {
                 MenuUsuarios.Enabled = true;
                 MenuPanelControl.Enabled = true;

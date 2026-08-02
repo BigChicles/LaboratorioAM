@@ -1,4 +1,8 @@
-﻿using System;
+﻿using LaboratorioAM.Data;
+using LaboratorioAM.DTO;
+using LaboratorioAM.Modelos;
+using MongoDB.Driver;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,6 +17,8 @@ namespace LaboratorioAM
     {
         private static SessionManager _instance = null;
         private static readonly object _lock = new object();
+        private RepositorioUsuarios _repUsr;
+
 
         /// <summary>
         /// Revisar si se inicio sesion
@@ -76,7 +82,7 @@ namespace LaboratorioAM
                 {
                     lock (_lock)
                     {
-                        if(_instance == null)
+                        if (_instance == null)
                             _instance = new SessionManager();
                     }
                 }
@@ -89,11 +95,47 @@ namespace LaboratorioAM
         /// </summary>
         /// <param name="UserName">Nombre de usuario</param>
         /// <param name="isAdmin">Valor para determinar si el usuario es admin</param>
-        public void LogIn(string UserName, bool isAdmin)
+        public async Task LogInAsync(string UserName, string sPassword, bool isAdmin = false)
         {
+             _repUsr = new RepositorioUsuarios();
+
+            //Realizamos la consulta a la coleccion de usuarios
+            dto_Usuarios dto_Usr = await _repUsr.InicioSesion(UserName, sPassword);
+
+            if (dto_Usr.Nombre == "Error")
+            {
+                NombreUsuario = "Error";
+                return;
+            }
+            else if (dto_Usr.Nombre == "Usuario no encontrado")
+            {
+                NombreUsuario = "UsrNotFound";
+                return;
+            }
+
             NombreUsuario = UserName;
             Admin = isAdmin;
-            IsLoggedIn=true;
+            IsLoggedIn = true;
+            LoginTime = DateTime.Now;
+            SessionStartTime = DateTime.Now;
+
+            //Reiniciar varaibles con valor por default
+            InicializarVariables();
+        }
+
+        /// <summary>
+        /// Metodo de prueba para acceso rapido
+        /// </summary>
+        /// <param name="UserName"></param>
+        /// <param name="sPassword"></param>
+        /// <param name="isAdmin"></param>
+        /// <returns></returns>
+        public async Task LogInAsyncEsp(string UserName, string sPassword, bool isAdmin = false)
+        {
+
+            NombreUsuario = UserName;
+            Admin = isAdmin;
+            IsLoggedIn = true;
             LoginTime = DateTime.Now;
             SessionStartTime = DateTime.Now;
 
@@ -106,7 +148,7 @@ namespace LaboratorioAM
         /// </summary>
         public void LogOut()
         {
-            NombreUsuario = null; 
+            NombreUsuario = null;
             Admin = false;
             IsLoggedIn = false;
             LoginTime = DateTime.MinValue;
@@ -201,4 +243,22 @@ namespace LaboratorioAM
             Application.Exit();
         }
     }
+
+    /// <summary>
+    /// Conexion a la base de datos
+    /// </summary>
+    public class MongoDbContext
+    {
+        private readonly IMongoDatabase _database;
+
+        public MongoDbContext(string? connectionString, string dbName)
+        {
+            var client = new MongoClient(connectionString);
+            _database = client.GetDatabase(dbName);
+        }
+
+        public IMongoCollection<T> GetCollection<T>(string name)
+            => _database.GetCollection<T>(name);
+    }
+
 }

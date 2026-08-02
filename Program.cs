@@ -1,4 +1,6 @@
 using LaboratorioAM.Clientes;
+using LaboratorioAM.Modelos;
+using System.Configuration;
 
 namespace LaboratorioAM
 {
