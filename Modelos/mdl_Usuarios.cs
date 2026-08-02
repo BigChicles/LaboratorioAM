@@ -1,4 +1,5 @@
-﻿using MongoDB.Bson.Serialization.Attributes;
+﻿using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,9 @@ namespace LaboratorioAM.Modelos
 {
     public class mdl_Usuarios
     {
+        [BsonElement("_id")]
+        public ObjectId Id { get; set; }
+
         [BsonElement("usr_Nombre")]
         /// <summary>
         /// Nombre del Usuario
@@ -60,6 +64,7 @@ namespace LaboratorioAM.Modelos
 
         public mdl_Usuarios()
         {
+            Id = new ObjectId();
             Nombre = "";
             ApellidoPat = "";
             ApellidoMat = "";
