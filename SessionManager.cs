@@ -114,7 +114,7 @@ namespace LaboratorioAM
             }
 
             NombreUsuario = UserName;
-            Admin = isAdmin;
+            Admin = dto_Usr.UsrAdmin;
             IsLoggedIn = true;
             LoginTime = DateTime.Now;
             SessionStartTime = DateTime.Now;
